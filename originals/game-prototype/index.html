@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExoManager — Prototype Aventure 2D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud">
+        <div class="hud-box"><span class="hud-label">Santé</span><span id="hp" class="hud-value">❤❤❤</span></div>
+        <div class="hud-box"><span class="hud-label">Clés</span><span id="keys" class="hud-value">🔑 0</span></div>
+        <div class="hud-box"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span></div>
+        <div class="hud-box"><span class="hud-label">Niveau</span><span id="level" class="hud-value">1/2 — ESN</span></div>
+    </div>
+
+    <div id="scenario-modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-badge" id="modal-badge">DÉCISION</div>
+            <h2 id="modal-title">Titre</h2>
+            <p id="modal-desc">Description</p>
+            <div id="modal-choices" class="modal-choices"></div>
+        </div>
+    </div>
+
+    <div id="end-modal" class="modal hidden">
+        <div class="modal-card end-card">
+            <h1 id="end-title">Fin</h1>
+            <p id="end-desc"></p>
+            <div id="end-stats"></div>
+            <button id="end-restart" class="btn-primary">Rejouer</button>
+        </div>
+    </div>
+
+    <div id="controls-hint">
+        <span>↑ ↓ ← → ou ZQSD : bouger</span>
+        <span>Espace : interagir</span>
+        <span>R : redémarrer</span>
+    </div>
+
+    <script src="https://unpkg.com/kaplay@3001.0.19/dist/kaplay.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Quest — Manager Training RPG</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+
+    <!-- SCREEN: WELCOME -->
+    <section id="screen-welcome" class="screen active">
+        <div id="welcome-content"></div>
+    </section>
+
+    <!-- SCREEN: HUB -->
+    <section id="screen-hub" class="screen">
+        <div class="hub-container">
+            <div class="hub-header">
+                <h2 class="hub-title">🏢 QG — Nexus Corp</h2>
+                <p class="hub-subtitle">Choisissez votre prochaine mission</p>
+            </div>
+            <div class="hub-layout">
+                <div class="hub-main">
+                    <div class="dungeon-grid" id="hub-dungeons"></div>
+                </div>
+                <div class="hub-side" id="hub-sidebar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN: DUNGEON -->
+    <section id="screen-dungeon" class="screen">
+        <div class="dungeon-container">
+            <div class="room-header" id="room-header"></div>
+            <div class="room-main" id="room-content"></div>
+        </div>
+        <div class="dungeon-transition" id="dungeon-transition">
+            <div class="transition-inner">
+                <div class="transition-icon">🚪</div>
+                <div class="transition-text">Salle suivante...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN: DUNGEON COMPLETE -->
+    <section id="screen-complete" class="screen">
+        <div id="complete-content"></div>
+    </section>
+
+    <!-- SCREEN: RESULTS -->
+    <section id="screen-results" class="screen">
+        <div id="results-content"></div>
+    </section>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

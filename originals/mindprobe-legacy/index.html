@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindProbe — Test Psychologique & Logique</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+<canvas id="particles-canvas"></canvas>
+
+<div class="ambient-layer" id="ambient-layer">
+<div class="ambient-blob blob-1"></div>
+<div class="ambient-blob blob-2"></div>
+<div class="ambient-blob blob-3"></div>
+</div>
+
+<div class="choice-reaction" id="choice-reaction">
+<div class="reaction-particles" id="reaction-particles"></div>
+<div class="reaction-icon" id="reaction-icon"></div>
+<div class="reaction-label" id="reaction-label"></div>
+</div>
+
+<!-- SCREEN: WELCOME -->
+<section id="screen-welcome" class="screen active">
+<div class="welcome-container">
+<div class="logo-brain">
+<svg viewBox="0 0 140 140" class="brain-icon">
+<defs>
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#A855F7"/>
+<stop offset="100%" style="stop-color:#06B6D4"/>
+</linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="70" cy="70" r="60" fill="none" stroke="url(#grad1)" stroke-width="2" filter="url(#glow)"/>
+<circle cx="70" cy="70" r="48" fill="rgba(168,85,247,0.06)" stroke="url(#grad1)" stroke-width="0.5" opacity="0.4"/>
+<text x="70" y="68" text-anchor="middle" fill="url(#grad1)" font-size="28" font-weight="900" font-family="Inter">MIND</text>
+<text x="70" y="90" text-anchor="middle" fill="rgba(168,85,247,0.5)" font-size="9" font-weight="600" letter-spacing="4" font-family="JetBrains Mono">PROBE</text>
+</svg>
+</div>
+<h1 class="glitch-title" data-text="MindProbe">MindProbe</h1>
+<p class="subtitle">Testez vos capacités cognitives<br><span class="accent">Logique, intelligence émotionnelle, biais cognitifs & créativité</span></p>
+<div class="welcome-features">
+<div class="feature"><span class="feature-icon">🧠</span> 7 dimensions cognitives</div>
+<div class="feature"><span class="feature-icon">🎯</span> 6 épreuves variées</div>
+<div class="feature"><span class="feature-icon">⚡</span> Timer & pressure test</div>
+<div class="feature"><span class="feature-icon">📊</span> Profil cognitif détaillé</div>
+</div>
+<button id="btn-start" class="btn-primary pulse" onclick="Game.start()">
+<span>Lancer le test</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</button>
+</div>
+</section>
+
+<!-- SCREEN: EPREUVE SELECT -->
+<section id="screen-epreuve" class="screen">
+<div class="screen-header">
+<div class="progress-mini">Étape 1/3</div>
+<h2>Choisissez votre épreuve</h2>
+<p class="screen-subtitle">Chaque épreuve sollicite des capacités cognitives différentes</p>
+</div>
+<div class="epreuve-grid" id="epreuve-grid"></div>
+</section>
+
+<!-- SCREEN: GAME -->
+<section id="screen-game" class="screen">
+<div class="game-hud">
+<div class="hud-left">
+<div class="epreuve-badge" id="hud-epreuve"></div>
+<div class="scenario-counter" id="hud-counter">1/10</div>
+</div>
+<div class="hud-center">
+<div class="xp-bar-container">
+<div class="xp-bar-fill" id="xp-bar"></div>
+</div>
+</div>
+<div class="hud-right">
+<div class="dimension-pills" id="dimension-pills"></div>
+</div>
+</div>
+<div class="scenario-wrapper">
+<div class="scene-panel">
+<div class="scene-illustration" id="scene-illustration"></div>
+<div class="timer-container" id="timer-container">
+<svg class="hourglass-svg" viewBox="0 0 80 120" id="hourglass-svg">
+<defs>
+<linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" style="stop-color:#FFD93D"/>
+<stop offset="100%" style="stop-color:#FF9F43"/>
+</linearGradient>
+<linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(255,255,255,0.15)"/>
+<stop offset="100%" style="stop-color:rgba(255,255,255,0.05)"/>
+</linearGradient>
+<clipPath id="topGlass"><path d="M18,8 L62,8 L42,48 L38,48 Z"/></clipPath>
+<clipPath id="bottomGlass"><path d="M38,72 L42,72 L62,112 L18,112 Z"/></clipPath>
+</defs>
+<rect x="14" y="4" width="52" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+<rect x="14" y="112" width="52" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+<rect x="18" y="8" width="4" height="4" fill="rgba(255,255,255,0.12)"/>
+<rect x="58" y="8" width="4" height="4" fill="rgba(255,255,255,0.12)"/>
+<rect x="18" y="108" width="4" height="4" fill="rgba(255,255,255,0.12)"/>
+<rect x="58" y="108" width="4" height="4" fill="rgba(255,255,255,0.12)"/>
+<path d="M18,8 L62,8 L42,48 L38,48 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+<path d="M38,72 L42,72 L62,112 L18,112 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+<rect class="sand-top" id="sand-top" x="22" y="10" width="36" height="36" fill="url(#sandGrad)" clip-path="url(#topGlass)" opacity="0.9"/>
+<rect class="sand-bottom" id="sand-bottom" x="22" y="80" width="36" height="32" fill="url(#sandGrad)" clip-path="url(#bottomGlass)" opacity="0.9"/>
+<line class="sand-stream" id="sand-stream" x1="40" y1="48" x2="40" y2="72" stroke="url(#sandGrad)" stroke-width="1.5" opacity="0.8"/>
+<circle class="sand-particle" cx="40" cy="70" r="1" fill="#FFD93D" opacity="0.6">
+<animate attributeName="cy" values="50;70" dur="0.6s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0.8;0" dur="0.6s" repeatCount="indefinite"/>
+</circle>
+</svg>
+<div class="timer-text" id="timer-text">60</div>
+<div class="timer-ring" id="timer-ring">
+<svg viewBox="0 0 80 80">
+<circle cx="40" cy="40" r="36" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3"/>
+<circle class="timer-ring-fill" id="timer-ring-fill" cx="40" cy="40" r="36" fill="none" stroke="url(#timerGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="0" transform="rotate(-90 40 40)"/>
+<defs><linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" style="stop-color:#FFD93D"/>
+<stop offset="100%" style="stop-color:#FF6B6B"/>
+</linearGradient></defs>
+</svg>
+</div>
+</div>
+</div>
+<div class="scenario-container" id="scenario-container">
+<div class="scenario-card" id="scenario-card">
+<div class="scenario-dimension-badge" id="scenario-dim-badge"></div>
+<div class="challenge-type-badge" id="challenge-type-badge"></div>
+<h3 class="scenario-title" id="scenario-title"></h3>
+<div class="scenario-visual" id="scenario-visual"></div>
+  <p class="scenario-desc" id="scenario-desc"></p>
+  <div class="choices-container" id="choices-container"></div>
+</div>
+</div>
+</div>
+<div class="scenario-transition" id="scenario-transition">
+<div class="transition-content">
+<div class="transition-icon" id="transition-icon"></div>
+<div class="transition-scores" id="transition-scores"></div>
+<div class="transition-dimension" id="transition-dimension"></div>
+</div>
+</div>
+</section>
+
+<!-- SCREEN: ANALYSIS -->
+<section id="screen-analysis" class="screen">
+<div class="analysis-container">
+<div class="analysis-header">
+<div class="ai-orb" id="ai-orb">
+<div class="orb-ring ring1"></div>
+<div class="orb-ring ring2"></div>
+<div class="orb-ring ring3"></div>
+<div class="orb-core"></div>
+</div>
+<h2>Analyse cognitive en cours...</h2>
+<p class="analysis-subtitle" id="analysis-step">Initialisation du modèle d'analyse</p>
+</div>
+<div class="analysis-logs" id="analysis-logs"></div>
+</div>
+</section>
+
+<!-- SCREEN: RESULTS -->
+<section id="screen-results" class="screen">
+<div class="results-container" id="results-container"></div>
+</section>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
